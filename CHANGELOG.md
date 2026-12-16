@@ -4,6 +4,16 @@ Todos los cambios importantes del proyecto se registran en este archivo.
 
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.1.1] - 2026-12-15
+
+### Agregado
+
+- Blueprint de Render (`render.yaml`) para desplegar el `Dockerfile` con la base de datos en TiDB Cloud Starter, compatible con MySQL y con conexión cifrada. ([#9](https://github.com/BJRM03/leasein-formulario-contacto/pull/9))
+
+### Documentación
+
+- Pasos de despliegue en Render y TiDB Cloud, y alternativa con un hosting PHP compartido. ([#9](https://github.com/BJRM03/leasein-formulario-contacto/pull/9))
+
 ## [0.1.0] - 2026-12-15
 
 ### Agregado
@@ -26,4 +36,5 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 - README con instalación, API, reglas de validación, uso en Elementor, decisiones técnicas y flujo de Git. ([#6](https://github.com/BJRM03/leasein-formulario-contacto/pull/6))
 
+[0.1.1]: https://github.com/BJRM03/leasein-formulario-contacto/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/BJRM03/leasein-formulario-contacto/releases/tag/v0.1.0
