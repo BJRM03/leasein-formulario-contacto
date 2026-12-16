@@ -1,0 +1,28 @@
+# Blueprint de Render: crea el servicio web a partir del Dockerfile.
+# La base de datos es externa (TiDB Cloud Starter, compatible con MySQL) y exige TLS.
+# Los valores con "sync: false" se completan en el panel de Render al crear el Blueprint.
+services:
+  - type: web
+    name: leasein-formulario-contacto
+    runtime: docker
+    plan: free
+    region: virginia
+    branch: main
+    healthCheckPath: /
+    envVars:
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "4000"
+      - key: DB_DATABASE
+        value: leasein_contacto
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_SSL
+        value: "true"
+      - key: DB_TIMEZONE
+        value: "-05:00"
+      - key: PORT
+        value: "8080"
