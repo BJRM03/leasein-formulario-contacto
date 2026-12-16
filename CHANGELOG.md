@@ -4,6 +4,19 @@ Todos los cambios importantes del proyecto se registran en este archivo.
 
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [1.0.0] - 2026-12-15
+
+Primera versión estable, la que se entrega para el reto técnico.
+
+### Cambiado
+
+- Identidad visual de Leasein en el bloque y la demo ([#15](https://github.com/BJRM03/leasein-formulario-contacto/pull/15)):
+  - Bordes neutros, foco y botón en negro, con la flecha naranja `#FF5500` de la marca.
+  - Errores en rojo sin íconos y un mensaje de éxito más limpio.
+  - Variables CSS nuevas `--lsn-acento` y `--lsn-oscuro`.
+  - La demo usa Montserrat (incluida con su licencia SIL OFL), un texto comercial y no tiene pie de página.
+- Al enviar, el script cambia solo el texto del botón (`[data-enviar-texto]`), para no borrar la flecha. ([#15](https://github.com/BJRM03/leasein-formulario-contacto/pull/15))
+
 ## [0.1.2] - 2026-12-15
 
 ### Agregado
@@ -42,6 +55,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 - README con instalación, API, reglas de validación, uso en Elementor, decisiones técnicas y flujo de Git. ([#6](https://github.com/BJRM03/leasein-formulario-contacto/pull/6))
 
+[1.0.0]: https://github.com/BJRM03/leasein-formulario-contacto/releases/tag/v1.0.0
 [0.1.2]: https://github.com/BJRM03/leasein-formulario-contacto/releases/tag/v0.1.2
 [0.1.1]: https://github.com/BJRM03/leasein-formulario-contacto/releases/tag/v0.1.1
 [0.1.0]: https://github.com/BJRM03/leasein-formulario-contacto/releases/tag/v0.1.0
