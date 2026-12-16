@@ -4,6 +4,12 @@ Todos los cambios importantes del proyecto se registran en este archivo.
 
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.1.2] - 2026-12-15
+
+### Agregado
+
+- Enlace de la demo desplegada en Render, con el aviso de arranque en frío del plan gratuito. ([#12](https://github.com/BJRM03/leasein-formulario-contacto/pull/12))
+
 ## [0.1.1] - 2026-12-15
 
 ### Agregado
@@ -36,5 +42,6 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 - README con instalación, API, reglas de validación, uso en Elementor, decisiones técnicas y flujo de Git. ([#6](https://github.com/BJRM03/leasein-formulario-contacto/pull/6))
 
+[0.1.2]: https://github.com/BJRM03/leasein-formulario-contacto/releases/tag/v0.1.2
 [0.1.1]: https://github.com/BJRM03/leasein-formulario-contacto/releases/tag/v0.1.1
 [0.1.0]: https://github.com/BJRM03/leasein-formulario-contacto/releases/tag/v0.1.0
