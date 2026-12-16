@@ -1,0 +1,800 @@
+<!--
+  Bloque de contacto para un widget HTML de Elementor.
+  Generado con "npm run bloque" a partir de public/: no lo edites a mano.
+
+  Cómo usarlo:
+  1. En Elementor, arrastra un widget "HTML" a la sección y pega todo este archivo.
+  2. Cambia data-endpoint y action por la URL de tu backend (https://TU-DOMINIO/api/contacto.php).
+  3. En el backend, agrega el dominio del sitio WordPress a ALLOWED_ORIGINS.
+  Los colores se cambian con las variables CSS lsn-* de la clase .lsn-contacto.
+-->
+<section class="lsn-contacto" data-lsn-contacto data-endpoint="https://TU-DOMINIO/api/contacto.php" aria-labelledby="lsn-contacto-titulo">
+  <h2 class="lsn-contacto__titulo" id="lsn-contacto-titulo">Contáctanos</h2>
+  <p class="lsn-contacto__descripcion">Cuéntanos qué equipos necesitas y te responderemos pronto.</p>
+
+  <form class="lsn-contacto__formulario" action="https://TU-DOMINIO/api/contacto.php" method="post" novalidate>
+    <p class="lsn-contacto__alerta" data-alerta role="alert" hidden></p>
+
+    <div class="lsn-contacto__campos">
+      <div class="lsn-contacto__campo" data-campo>
+        <label class="lsn-contacto__etiqueta" for="lsn-contacto-nombre">Nombre</label>
+        <input class="lsn-contacto__control" id="lsn-contacto-nombre" name="nombre" type="text"
+               autocomplete="name" maxlength="100" required
+               aria-describedby="lsn-contacto-nombre-error">
+        <p class="lsn-contacto__error" id="lsn-contacto-nombre-error" data-error hidden></p>
+      </div>
+
+      <div class="lsn-contacto__campo" data-campo>
+        <label class="lsn-contacto__etiqueta" for="lsn-contacto-email">Email</label>
+        <input class="lsn-contacto__control" id="lsn-contacto-email" name="email" type="email"
+               autocomplete="email" inputmode="email" maxlength="254" spellcheck="false" required
+               aria-describedby="lsn-contacto-email-error">
+        <p class="lsn-contacto__error" id="lsn-contacto-email-error" data-error hidden></p>
+      </div>
+
+      <div class="lsn-contacto__campo lsn-contacto__campo--mensaje" data-campo>
+        <label class="lsn-contacto__etiqueta" for="lsn-contacto-mensaje">Mensaje</label>
+        <div class="lsn-contacto__envoltura">
+          <textarea class="lsn-contacto__control" id="lsn-contacto-mensaje" name="mensaje" rows="5"
+                    maxlength="1000" required
+                    aria-describedby="lsn-contacto-ayuda lsn-contacto-mensaje-error lsn-contacto-contador"></textarea>
+          <p class="lsn-contacto__ayuda" id="lsn-contacto-ayuda" data-ayuda>
+            <svg class="lsn-contacto__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+              <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+            </svg>
+            No compartas datos sensibles
+          </p>
+        </div>
+        <div class="lsn-contacto__pie-campo">
+          <p class="lsn-contacto__error" id="lsn-contacto-mensaje-error" data-error hidden></p>
+          <span class="lsn-contacto__contador" id="lsn-contacto-contador" data-contador>0/1000</span>
+        </div>
+      </div>
+
+      <!-- Campo trampa: las personas no lo ven; si un bot lo llena, el envío se ignora. -->
+      <div class="lsn-contacto__trampa" aria-hidden="true">
+        <label for="lsn-contacto-sitio-web">Sitio web</label>
+        <input id="lsn-contacto-sitio-web" name="sitio_web" type="text" tabindex="-1" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="lsn-contacto__acciones">
+      <button class="lsn-contacto__boton" type="submit" data-enviar>Enviar</button>
+    </div>
+  </form>
+
+  <div class="lsn-contacto__exito" data-exito role="status" tabindex="-1" hidden>
+    <svg class="lsn-contacto__exito-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"></circle>
+      <path d="m8 12 3 3 5-6"></path>
+    </svg>
+    <p class="lsn-contacto__exito-titulo">Gracias por contactarnos</p>
+    <p class="lsn-contacto__exito-texto">Recibimos tu mensaje y te responderemos al email que indicaste.</p>
+    <button class="lsn-contacto__boton lsn-contacto__boton--secundario" type="button" data-reiniciar>
+      Enviar otro mensaje
+    </button>
+  </div>
+</section>
+
+<style>
+  /*
+   * Bloque de contacto (prefijo lsn-contacto).
+   *
+   * Todas las reglas cuelgan de .lsn-contacto para no chocar con los estilos del
+   * tema de WordPress/Elementor donde se inserte. Los colores y la tipografía se
+   * cambian con las variables --lsn-*.
+   *
+   * Es responsive con container queries: se adapta al ancho de la columna donde
+   * se coloca el bloque, no al ancho de la pantalla.
+   */
+
+  .lsn-contacto {
+    --lsn-primario: #047857;
+    --lsn-primario-hover: #065f46;
+    --lsn-texto: #0f172a;
+    --lsn-texto-suave: #475569;
+    --lsn-borde: #cbd5e1;
+    --lsn-fondo: #ffffff;
+    --lsn-fondo-campo: #ffffff;
+    --lsn-error: #b91c1c;
+    --lsn-error-fondo: #fef2f2;
+    --lsn-exito: #047857;
+    --lsn-exito-fondo: #ecfdf5;
+    --lsn-ayuda-fondo: #1e293b;
+    --lsn-ayuda-texto: #f8fafc;
+    --lsn-radio: 0.625rem;
+    --lsn-fuente: inherit;
+
+    container-type: inline-size;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 44rem;
+    margin-inline: auto;
+    padding: clamp(1.25rem, 4cqi, 2.25rem);
+    border: 1px solid #e2e8f0;
+    border-radius: calc(var(--lsn-radio) * 1.6);
+    background: var(--lsn-fondo);
+    box-shadow: 0 10px 30px -12px rgb(15 23 42 / 0.18);
+    color: var(--lsn-texto);
+    font-family: var(--lsn-fuente);
+    line-height: 1.5;
+    text-align: start;
+  }
+
+  .lsn-contacto *,
+  .lsn-contacto *::before,
+  .lsn-contacto *::after {
+    box-sizing: border-box;
+  }
+
+  .lsn-contacto [hidden] {
+    display: none !important;
+  }
+
+  /* Neutraliza estilos de texto que los temas suelen aplicar a h2, label o button. */
+  .lsn-contacto__titulo,
+  .lsn-contacto__etiqueta,
+  .lsn-contacto__boton,
+  .lsn-contacto__exito-titulo {
+    letter-spacing: normal;
+    text-transform: none;
+  }
+
+  /* Encabezado */
+
+  .lsn-contacto__titulo {
+    margin: 0 0 0.25rem;
+    color: var(--lsn-texto);
+    font-size: clamp(1.375rem, 4cqi, 1.75rem);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .lsn-contacto__descripcion {
+    margin: 0 0 1.5rem;
+    color: var(--lsn-texto-suave);
+  }
+
+  /* Campos */
+
+  .lsn-contacto__formulario {
+    margin: 0;
+  }
+
+  .lsn-contacto__campos {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.125rem 1rem;
+  }
+
+  @container (min-width: 34rem) {
+    .lsn-contacto__campos {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .lsn-contacto__campo--mensaje {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .lsn-contacto__campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    min-width: 0;
+  }
+
+  .lsn-contacto__etiqueta {
+    color: var(--lsn-texto);
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .lsn-contacto__control {
+    width: 100%;
+    margin: 0;
+    padding: 0.6875rem 0.875rem;
+    border: 1.5px solid var(--lsn-borde);
+    border-radius: var(--lsn-radio);
+    background: var(--lsn-fondo-campo);
+    color: var(--lsn-texto);
+    font: inherit;
+    font-size: 1rem; /* 16 px: evita el zoom automático de iOS al enfocar. */
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  }
+
+  .lsn-contacto__control::placeholder {
+    color: #94a3b8;
+  }
+
+  .lsn-contacto textarea.lsn-contacto__control {
+    min-height: 8.5rem;
+    resize: vertical;
+  }
+
+  .lsn-contacto__control:hover {
+    border-color: #94a3b8;
+  }
+
+  .lsn-contacto__control:focus-visible {
+    border-color: var(--lsn-primario);
+    outline: none;
+    box-shadow: 0 0 0 3px rgb(4 120 87 / 0.22);
+  }
+
+  /* Estado de error: borde, fondo y texto en rojo. */
+
+  .lsn-contacto__campo--error .lsn-contacto__etiqueta {
+    color: var(--lsn-error);
+  }
+
+  .lsn-contacto__campo--error .lsn-contacto__control {
+    border-color: var(--lsn-error);
+    background: var(--lsn-error-fondo);
+  }
+
+  .lsn-contacto__campo--error .lsn-contacto__control:focus-visible {
+    box-shadow: 0 0 0 3px rgb(185 28 28 / 0.2);
+  }
+
+  .lsn-contacto__error {
+    display: flex;
+    gap: 0.375rem;
+    align-items: flex-start;
+    margin: 0;
+    color: var(--lsn-error);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .lsn-contacto__error::before {
+    content: "!";
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 1.05rem;
+    height: 1.05rem;
+    margin-top: 0.1rem;
+    border-radius: 50%;
+    background: var(--lsn-error);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .lsn-contacto__pie-campo {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  .lsn-contacto__contador {
+    margin-inline-start: auto;
+    color: var(--lsn-texto-suave);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .lsn-contacto__contador--limite {
+    color: var(--lsn-error);
+    font-weight: 600;
+  }
+
+  /* Ayuda flotante del mensaje */
+
+  .lsn-contacto__envoltura {
+    position: relative;
+  }
+
+  .lsn-contacto__ayuda {
+    position: absolute;
+    z-index: 2;
+    right: 0.5rem;
+    bottom: calc(100% + 0.625rem);
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    max-width: calc(100% - 1rem);
+    margin: 0;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--lsn-radio);
+    background: var(--lsn-ayuda-fondo);
+    color: var(--lsn-ayuda-texto);
+    box-shadow: 0 8px 20px -6px rgb(15 23 42 / 0.4);
+    font-size: 0.875rem;
+    font-weight: 500;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(0.375rem);
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0.18s;
+    visibility: hidden;
+  }
+
+  .lsn-contacto__ayuda::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    right: 1.25rem;
+    border: 0.4375rem solid transparent;
+    border-top-color: var(--lsn-ayuda-fondo);
+  }
+
+  .lsn-contacto__ayuda--visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s;
+    visibility: visible;
+  }
+
+  .lsn-contacto__icono {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+  }
+
+  /* Campo trampa para bots: fuera de la vista, pero no oculto con display:none. */
+
+  .lsn-contacto__trampa {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Alertas */
+
+  .lsn-contacto__alerta {
+    margin: 0 0 1.25rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid #fecaca;
+    border-left: 4px solid var(--lsn-error);
+    border-radius: var(--lsn-radio);
+    background: var(--lsn-error-fondo);
+    color: var(--lsn-error);
+    font-weight: 600;
+  }
+
+  /* Botones */
+
+  .lsn-contacto__acciones {
+    display: flex;
+    margin-top: 1.5rem;
+  }
+
+  .lsn-contacto__boton {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 2.875rem;
+    margin: 0;
+    padding: 0.75rem 1.75rem;
+    border: 0;
+    border-radius: var(--lsn-radio);
+    background: var(--lsn-primario);
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+  }
+
+  @container (min-width: 34rem) {
+    .lsn-contacto__boton {
+      width: auto;
+      min-width: 10rem;
+    }
+  }
+
+  .lsn-contacto__boton:hover:not(:disabled) {
+    background: var(--lsn-primario-hover);
+  }
+
+  .lsn-contacto__boton:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  .lsn-contacto__boton:focus-visible {
+    outline: 3px solid rgb(4 120 87 / 0.35);
+    outline-offset: 2px;
+  }
+
+  .lsn-contacto__boton:disabled {
+    cursor: progress;
+    opacity: 0.7;
+  }
+
+  .lsn-contacto__boton--secundario {
+    border: 1.5px solid var(--lsn-primario);
+    background: transparent;
+    color: var(--lsn-primario);
+  }
+
+  .lsn-contacto__boton--secundario:hover:not(:disabled) {
+    background: var(--lsn-exito-fondo);
+  }
+
+  /* Mensaje de éxito */
+
+  .lsn-contacto__exito {
+    padding: 1.5rem;
+    border: 1px solid #a7f3d0;
+    border-radius: var(--lsn-radio);
+    background: var(--lsn-exito-fondo);
+    text-align: center;
+  }
+
+  .lsn-contacto__exito:focus {
+    outline: none;
+  }
+
+  .lsn-contacto__exito-icono {
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: 0 auto 0.5rem;
+    color: var(--lsn-exito);
+  }
+
+  .lsn-contacto__exito-titulo {
+    margin: 0 0 0.25rem;
+    color: var(--lsn-exito);
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .lsn-contacto__exito-texto {
+    margin: 0 0 1.25rem;
+    color: var(--lsn-texto-suave);
+  }
+
+  .lsn-contacto__exito .lsn-contacto__boton {
+    width: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lsn-contacto *,
+    .lsn-contacto *::before,
+    .lsn-contacto *::after {
+      transition: none !important;
+    }
+  }
+</style>
+
+<script type="module">
+  // validacion.js
+  /**
+   * Reglas de validación del formulario de contacto.
+   *
+   * Son las mismas reglas y los mismos mensajes que aplica el backend en
+   * src/ValidadorContacto.php, para que el navegador y el servidor respondan igual.
+   * No dependen del DOM: se prueban con Node (tests/js/validacion.test.js).
+   */
+
+  const LIMITES = Object.freeze({
+    nombreMin: 2,
+    nombreMax: 100,
+    emailMax: 254,
+    mensajeMin: 10,
+    mensajeMax: 1000,
+  });
+
+  const CAMPOS = Object.freeze(['nombre', 'email', 'mensaje']);
+
+  /** Letras de cualquier idioma (tildes, ñ), espacios, apóstrofos, puntos y guiones. */
+  const PATRON_NOMBRE = /^[\p{L}\p{M}][\p{L}\p{M} '.-]*$/u;
+
+  /** usuario@dominio.tld con un dominio de etiquetas válidas y un TLD de 2+ letras. */
+  const PATRON_EMAIL =
+    /^[A-Za-z0-9._%+-]+@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)*\.[A-Za-z]{2,}$/;
+
+  /** Cuenta caracteres reales (un emoji o una ñ cuentan como uno), igual que mb_strlen en PHP. */
+  function contarCaracteres(texto) {
+    return Array.from(texto).length;
+  }
+
+  /** Quita espacios de los extremos y deja un solo espacio entre palabras. */
+  function normalizarLinea(valor) {
+    return String(valor ?? '')
+      .replace(/[\p{Cc}\p{Cf}]+/gu, ' ')
+      .replace(/[\s\p{Z}]+/gu, ' ')
+      .replace(/^[\s\p{Z}]+|[\s\p{Z}]+$/gu, '');
+  }
+
+  /** Conserva los saltos de línea del mensaje y quita los demás caracteres de control. */
+  function normalizarMensaje(valor) {
+    return String(valor ?? '')
+      .replace(/\r\n?/g, '\n')
+      .replace(/[^\P{Cc}\n\t]/gu, '')
+      .replace(/^[\s\p{Z}]+|[\s\p{Z}]+$/gu, '');
+  }
+
+  function esEmailValido(email) {
+    if (!PATRON_EMAIL.test(email)) {
+      return false;
+    }
+
+    const [usuario, dominio] = email.split('@');
+
+    // Límites del estándar de email (RFC 5321), los mismos que revisa filter_var en PHP.
+    return (
+      !email.includes('..') &&
+      !usuario.startsWith('.') &&
+      !usuario.endsWith('.') &&
+      usuario.length <= 64 &&
+      dominio.split('.').every((etiqueta) => etiqueta.length <= 63)
+    );
+  }
+
+  const REGLAS = {
+    nombre(valor) {
+      const nombre = normalizarLinea(valor);
+      const largo = contarCaracteres(nombre);
+
+      if (nombre === '') return 'Ingresa tu nombre.';
+      if (largo < LIMITES.nombreMin || largo > LIMITES.nombreMax) {
+        return `El nombre debe tener entre ${LIMITES.nombreMin} y ${LIMITES.nombreMax} caracteres.`;
+      }
+      if (!PATRON_NOMBRE.test(nombre)) {
+        return 'El nombre solo puede tener letras, espacios, apóstrofos, puntos y guiones.';
+      }
+      return null;
+    },
+
+    email(valor) {
+      const email = normalizarLinea(valor);
+
+      if (email === '') return 'Ingresa tu email.';
+      if (contarCaracteres(email) > LIMITES.emailMax) {
+        return `El email no puede superar los ${LIMITES.emailMax} caracteres.`;
+      }
+      if (!esEmailValido(email)) return 'Ingresa un email válido, por ejemplo nombre@empresa.com.';
+      return null;
+    },
+
+    mensaje(valor) {
+      const mensaje = normalizarMensaje(valor);
+      const largo = contarCaracteres(mensaje);
+
+      if (mensaje === '') return 'Escribe tu mensaje.';
+      if (largo < LIMITES.mensajeMin) {
+        return `El mensaje debe tener al menos ${LIMITES.mensajeMin} caracteres.`;
+      }
+      if (largo > LIMITES.mensajeMax) {
+        return `El mensaje no puede superar los ${LIMITES.mensajeMax} caracteres.`;
+      }
+      return null;
+    },
+  };
+
+  /** Devuelve el mensaje de error del campo, o null si es válido. */
+  function validarCampo(campo, valor) {
+    const regla = REGLAS[campo];
+    if (!regla) {
+      throw new Error(`Campo desconocido: ${campo}`);
+    }
+    return regla(valor);
+  }
+
+  /** Valida todo el formulario y devuelve los errores por campo. */
+  function validarContacto(datos) {
+    const errores = {};
+
+    for (const campo of CAMPOS) {
+      const error = validarCampo(campo, datos[campo]);
+      if (error) errores[campo] = error;
+    }
+
+    return { valido: Object.keys(errores).length === 0, errores };
+  }
+
+  // contacto.js
+  /**
+   * Bloque de contacto: validación en vivo, ayuda flotante y envío al backend PHP.
+   *
+   * Es autocontenido para poder pegarlo en un widget HTML de Elementor:
+   * - no crea variables globales;
+   * - se activa en cada elemento [data-lsn-contacto] de la página;
+   * - lee la URL del backend del atributo data-endpoint.
+   */
+
+  const TEXTOS = Object.freeze({
+    revisarCampos: 'Revisa los campos marcados en rojo.',
+    sinConexion: 'No pudimos enviar tu mensaje. Revisa tu conexión e inténtalo de nuevo.',
+    errorServidor: 'No pudimos guardar tu mensaje. Inténtalo de nuevo en unos minutos.',
+    enviando: 'Enviando…',
+  });
+
+  /** Tiempo máximo de espera del envío (el servidor gratuito puede tardar en despertar). */
+  const TIEMPO_MAXIMO_MS = 30000;
+
+  class BloqueContacto {
+    /** @param {HTMLElement} raiz */
+    constructor(raiz) {
+      this.raiz = raiz;
+      this.formulario = raiz.querySelector('form');
+      this.alerta = raiz.querySelector('[data-alerta]');
+      this.exito = raiz.querySelector('[data-exito]');
+      this.boton = raiz.querySelector('[data-enviar]');
+      this.textoBoton = this.boton.textContent;
+      this.ayuda = raiz.querySelector('[data-ayuda]');
+      this.contador = raiz.querySelector('[data-contador]');
+      this.endpoint = raiz.dataset.endpoint || this.formulario.getAttribute('action');
+      this.enviando = false;
+
+      /** Campos que ya se validan en vivo (tras salir de ellos o tras intentar enviar). */
+      this.tocados = new Set();
+
+      this.controles = Object.fromEntries(
+        CAMPOS.map((campo) => [campo, this.formulario.elements.namedItem(campo)]),
+      );
+
+      this.escuchar();
+      this.actualizarContador();
+    }
+
+    escuchar() {
+      this.formulario.addEventListener('submit', (evento) => {
+        evento.preventDefault();
+        this.enviar();
+      });
+
+      for (const [campo, control] of Object.entries(this.controles)) {
+        control.addEventListener('input', () => {
+          if (this.tocados.has(campo)) this.validar(campo);
+        });
+        control.addEventListener('blur', () => {
+          if (control.value.trim() !== '') this.tocados.add(campo);
+          if (this.tocados.has(campo)) this.validar(campo);
+        });
+      }
+
+      const mensaje = this.controles.mensaje;
+      mensaje.addEventListener('input', () => {
+        this.actualizarContador();
+        this.mostrarAyuda(mensaje.value !== '');
+      });
+      mensaje.addEventListener('blur', () => this.mostrarAyuda(false));
+      mensaje.addEventListener('keydown', (evento) => {
+        if (evento.key === 'Escape') this.mostrarAyuda(false);
+      });
+
+      this.raiz.querySelector('[data-reiniciar]')?.addEventListener('click', () => this.reiniciar());
+    }
+
+    /** Valida un campo y pinta o limpia su error. Devuelve true si es válido. */
+    validar(campo) {
+      const error = validarCampo(campo, this.controles[campo].value);
+      this.pintarError(campo, error);
+      if (!this.hayErrores()) this.ocultarAlerta();
+      return error === null;
+    }
+
+    pintarError(campo, error) {
+      const control = this.controles[campo];
+      const contenedor = control.closest('[data-campo]');
+      const mensaje = contenedor.querySelector('[data-error]');
+
+      contenedor.classList.toggle('lsn-contacto__campo--error', Boolean(error));
+      control.setAttribute('aria-invalid', error ? 'true' : 'false');
+      mensaje.textContent = error ?? '';
+      mensaje.hidden = !error;
+    }
+
+    hayErrores() {
+      return this.raiz.querySelector('.lsn-contacto__campo--error') !== null;
+    }
+
+    datos() {
+      const datos = Object.fromEntries(CAMPOS.map((campo) => [campo, this.controles[campo].value]));
+      datos.sitio_web = this.formulario.elements.namedItem('sitio_web')?.value ?? '';
+      return datos;
+    }
+
+    async enviar() {
+      if (this.enviando) return;
+
+      CAMPOS.forEach((campo) => this.tocados.add(campo));
+      const { valido, errores } = validarContacto(this.datos());
+      CAMPOS.forEach((campo) => this.pintarError(campo, errores[campo] ?? null));
+
+      if (!valido) {
+        this.mostrarAlerta(TEXTOS.revisarCampos);
+        this.controles[CAMPOS.find((campo) => errores[campo])].focus();
+        return;
+      }
+
+      this.ocultarAlerta();
+      this.marcarEnviando(true);
+
+      try {
+        const respuesta = await fetch(this.endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(this.datos()),
+          signal: AbortSignal.timeout(TIEMPO_MAXIMO_MS),
+        });
+        const cuerpo = await respuesta.json().catch(() => null);
+
+        if (respuesta.ok && cuerpo?.ok) {
+          this.mostrarExito();
+        } else if (respuesta.status === 422 && cuerpo?.errores) {
+          this.mostrarErroresDelServidor(cuerpo.errores);
+        } else {
+          this.mostrarAlerta(cuerpo?.mensaje ?? TEXTOS.errorServidor);
+        }
+      } catch {
+        this.mostrarAlerta(TEXTOS.sinConexion);
+      } finally {
+        this.marcarEnviando(false);
+      }
+    }
+
+    /** El servidor siempre vuelve a validar; si rechaza algo, se muestra en su campo. */
+    mostrarErroresDelServidor(errores) {
+      CAMPOS.forEach((campo) => this.pintarError(campo, errores[campo] ?? null));
+      this.mostrarAlerta(TEXTOS.revisarCampos);
+      const primero = CAMPOS.find((campo) => errores[campo]);
+      if (primero) this.controles[primero].focus();
+    }
+
+    marcarEnviando(enviando) {
+      this.enviando = enviando;
+      this.boton.disabled = enviando;
+      this.boton.textContent = enviando ? TEXTOS.enviando : this.textoBoton;
+      this.formulario.setAttribute('aria-busy', String(enviando));
+    }
+
+    mostrarAlerta(texto) {
+      this.alerta.textContent = texto;
+      this.alerta.hidden = false;
+    }
+
+    ocultarAlerta() {
+      this.alerta.hidden = true;
+      this.alerta.textContent = '';
+    }
+
+    mostrarAyuda(visible) {
+      this.ayuda.classList.toggle('lsn-contacto__ayuda--visible', visible);
+    }
+
+    actualizarContador() {
+      const largo = contarCaracteres(this.controles.mensaje.value);
+      this.contador.textContent = `${largo}/${LIMITES.mensajeMax}`;
+      this.contador.classList.toggle('lsn-contacto__contador--limite', largo > LIMITES.mensajeMax * 0.9);
+    }
+
+    mostrarExito() {
+      this.formulario.hidden = true;
+      this.exito.hidden = false;
+      this.exito.focus();
+    }
+
+    reiniciar() {
+      this.formulario.reset();
+      this.tocados.clear();
+      CAMPOS.forEach((campo) => this.pintarError(campo, null));
+      this.ocultarAlerta();
+      this.actualizarContador();
+      this.exito.hidden = true;
+      this.formulario.hidden = false;
+      this.controles.nombre.focus();
+    }
+  }
+
+  for (const raiz of document.querySelectorAll('[data-lsn-contacto]')) {
+    if (raiz.dataset.lsnContactoListo) continue;
+    raiz.dataset.lsnContactoListo = 'true';
+    new BloqueContacto(raiz);
+  }
+</script>
