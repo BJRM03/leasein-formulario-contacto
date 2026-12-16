@@ -26,7 +26,9 @@ class BloqueContacto {
     this.alerta = raiz.querySelector('[data-alerta]');
     this.exito = raiz.querySelector('[data-exito]');
     this.boton = raiz.querySelector('[data-enviar]');
-    this.textoBoton = this.boton.textContent;
+    // El texto puede estar en su propio elemento, para no borrar el ícono del botón.
+    this.etiquetaBoton = this.boton.querySelector('[data-enviar-texto]') ?? this.boton;
+    this.textoBoton = this.etiquetaBoton.textContent;
     this.ayuda = raiz.querySelector('[data-ayuda]');
     this.contador = raiz.querySelector('[data-contador]');
     this.endpoint = raiz.dataset.endpoint || this.formulario.getAttribute('action');
@@ -151,7 +153,7 @@ class BloqueContacto {
   marcarEnviando(enviando) {
     this.enviando = enviando;
     this.boton.disabled = enviando;
-    this.boton.textContent = enviando ? TEXTOS.enviando : this.textoBoton;
+    this.etiquetaBoton.textContent = enviando ? TEXTOS.enviando : this.textoBoton;
     this.formulario.setAttribute('aria-busy', String(enviando));
   }
 
