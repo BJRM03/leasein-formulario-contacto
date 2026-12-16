@@ -1,0 +1,41 @@
+# Entorno local: la app (Apache + PHP 8.4) y MySQL 8.4.
+#   docker compose up -d --build   ->  http://localhost:8081
+# Las credenciales de la base son solo para desarrollo local.
+services:
+  app:
+    build: .
+    ports:
+      - "8081:8080"
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_DATABASE: leasein_contacto
+      DB_USERNAME: leasein
+      DB_PASSWORD: leasein
+      DB_TIMEZONE: "-05:00"
+      # Dominios que pueden usar el endpoint desde otra web (bloque pegado en Elementor).
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: leasein_contacto
+      MYSQL_USER: leasein
+      MYSQL_PASSWORD: leasein
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    # 3307 en el equipo para no chocar con un MySQL local en el 3306.
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysqldata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u leasein -pleasein --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  mysqldata:
