@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<ruleset name="Leasein Contacto">
+    <description>Estilo PSR-12 para el backend PHP.</description>
+
+    <file>src</file>
+    <file>public</file>
+    <file>bin</file>
+    <file>tests</file>
+    <file>config.example.php</file>
+
+    <arg name="extensions" value="php"/>
+    <arg name="colors"/>
+    <arg value="sp"/>
+
+    <rule ref="PSR12"/>
+
+    <!-- Los puntos de entrada (endpoint y script) definen variables y ejecutan código a la vez. -->
+    <rule ref="PSR1.Files.SideEffects.FoundWithSymbols">
+        <exclude-pattern>public/api/*</exclude-pattern>
+        <exclude-pattern>bin/*</exclude-pattern>
+    </rule>
+</ruleset>
