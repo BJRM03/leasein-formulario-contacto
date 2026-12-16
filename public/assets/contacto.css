@@ -2,40 +2,38 @@
  * Bloque de contacto (prefijo lsn-contacto).
  *
  * Todas las reglas cuelgan de .lsn-contacto para no chocar con los estilos del
- * tema de WordPress/Elementor donde se inserte. Los colores y la tipografía se
- * cambian con las variables --lsn-*.
+ * tema de WordPress/Elementor donde se inserte. La tipografía se hereda del
+ * sitio, y los colores se cambian con las variables --lsn-*.
  *
  * Es responsive con container queries: se adapta al ancho de la columna donde
  * se coloca el bloque, no al ancho de la pantalla.
  */
 
 .lsn-contacto {
-  --lsn-primario: #047857;
-  --lsn-primario-hover: #065f46;
-  --lsn-texto: #0f172a;
-  --lsn-texto-suave: #475569;
-  --lsn-borde: #cbd5e1;
+  --lsn-acento: #ff5500;
+  --lsn-acento-texto: #c24100;
+  --lsn-oscuro: #141414;
+  --lsn-oscuro-hover: #2e2e2e;
+  --lsn-texto: #141414;
+  --lsn-texto-suave: #545454;
+  --lsn-borde: #d5d8dc;
+  --lsn-borde-hover: #9ca1a8;
   --lsn-fondo: #ffffff;
-  --lsn-fondo-campo: #ffffff;
-  --lsn-error: #b91c1c;
-  --lsn-error-fondo: #fef2f2;
-  --lsn-exito: #047857;
-  --lsn-exito-fondo: #ecfdf5;
-  --lsn-ayuda-fondo: #1e293b;
-  --lsn-ayuda-texto: #f8fafc;
-  --lsn-radio: 0.625rem;
+  --lsn-fondo-suave: #f7f8f9;
+  --lsn-error: #c81e1e;
+  --lsn-error-fondo: #fff6f6;
+  --lsn-radio: 0.75rem;
   --lsn-fuente: inherit;
 
   container-type: inline-size;
   box-sizing: border-box;
   width: 100%;
-  max-width: 44rem;
+  max-width: 40rem;
   margin-inline: auto;
-  padding: clamp(1.25rem, 4cqi, 2.25rem);
-  border: 1px solid #e2e8f0;
-  border-radius: calc(var(--lsn-radio) * 1.6);
+  padding: clamp(1.5rem, 6cqi, 2.5rem);
+  border: 1px solid #e6e8eb;
+  border-radius: 1.25rem;
   background: var(--lsn-fondo);
-  box-shadow: 0 10px 30px -12px rgb(15 23 42 / 0.18);
   color: var(--lsn-texto);
   font-family: var(--lsn-fuente);
   line-height: 1.5;
@@ -64,16 +62,19 @@
 /* Encabezado */
 
 .lsn-contacto__titulo {
-  margin: 0 0 0.25rem;
+  margin: 0 0 0.375rem;
   color: var(--lsn-texto);
-  font-size: clamp(1.375rem, 4cqi, 1.75rem);
-  font-weight: 700;
+  font-family: inherit;
+  font-size: clamp(1.5rem, 5cqi, 1.875rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
   line-height: 1.2;
 }
 
 .lsn-contacto__descripcion {
-  margin: 0 0 1.5rem;
+  margin: 0 0 1.75rem;
   color: var(--lsn-texto-suave);
+  font-size: 0.9375rem;
 }
 
 /* Campos */
@@ -85,10 +86,10 @@
 .lsn-contacto__campos {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.125rem 1rem;
+  gap: 1.25rem 1rem;
 }
 
-@container (min-width: 34rem) {
+@container (min-width: 28rem) {
   .lsn-contacto__campos {
     grid-template-columns: 1fr 1fr;
   }
@@ -101,49 +102,48 @@
 .lsn-contacto__campo {
   display: flex;
   flex-direction: column;
-  gap: 0.375rem;
+  gap: 0.5rem;
   min-width: 0;
 }
 
 .lsn-contacto__etiqueta {
   color: var(--lsn-texto);
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   font-weight: 600;
+  line-height: 1.2;
 }
 
 .lsn-contacto__control {
   width: 100%;
+  min-height: 3rem;
   margin: 0;
-  padding: 0.6875rem 0.875rem;
-  border: 1.5px solid var(--lsn-borde);
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--lsn-borde);
   border-radius: var(--lsn-radio);
-  background: var(--lsn-fondo-campo);
+  background: var(--lsn-fondo);
+  box-shadow: none;
   color: var(--lsn-texto);
   font: inherit;
   font-size: 1rem; /* 16 px: evita el zoom automático de iOS al enfocar. */
-  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
-}
-
-.lsn-contacto__control::placeholder {
-  color: #94a3b8;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .lsn-contacto textarea.lsn-contacto__control {
-  min-height: 8.5rem;
+  min-height: 9rem;
   resize: vertical;
 }
 
 .lsn-contacto__control:hover {
-  border-color: #94a3b8;
+  border-color: var(--lsn-borde-hover);
 }
 
 .lsn-contacto__control:focus-visible {
-  border-color: var(--lsn-primario);
+  border-color: var(--lsn-oscuro);
   outline: none;
-  box-shadow: 0 0 0 3px rgb(4 120 87 / 0.22);
+  box-shadow: 0 0 0 3px rgb(20 20 20 / 0.1);
 }
 
-/* Estado de error: borde, fondo y texto en rojo. */
+/* Estado de error: etiqueta, borde y mensaje en rojo. */
 
 .lsn-contacto__campo--error .lsn-contacto__etiqueta {
   color: var(--lsn-error);
@@ -155,33 +155,15 @@
 }
 
 .lsn-contacto__campo--error .lsn-contacto__control:focus-visible {
-  box-shadow: 0 0 0 3px rgb(185 28 28 / 0.2);
+  box-shadow: 0 0 0 3px rgb(200 30 30 / 0.15);
 }
 
 .lsn-contacto__error {
-  display: flex;
-  gap: 0.375rem;
-  align-items: flex-start;
   margin: 0;
   color: var(--lsn-error);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 500;
-}
-
-.lsn-contacto__error::before {
-  content: "!";
-  display: inline-grid;
-  flex: none;
-  place-items: center;
-  width: 1.05rem;
-  height: 1.05rem;
-  margin-top: 0.1rem;
-  border-radius: 50%;
-  background: var(--lsn-error);
-  color: #fff;
-  font-size: 0.75rem;
-  font-weight: 700;
-  line-height: 1;
+  line-height: 1.4;
 }
 
 .lsn-contacto__pie-campo {
@@ -194,13 +176,13 @@
 .lsn-contacto__contador {
   margin-inline-start: auto;
   color: var(--lsn-texto-suave);
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 .lsn-contacto__contador--limite {
-  color: var(--lsn-error);
+  color: var(--lsn-acento-texto);
   font-weight: 600;
 }
 
@@ -213,24 +195,24 @@
 .lsn-contacto__ayuda {
   position: absolute;
   z-index: 2;
-  right: 0.5rem;
-  bottom: calc(100% + 0.625rem);
+  right: 0.75rem;
+  bottom: calc(100% + 0.5rem);
   display: flex;
   gap: 0.5rem;
   align-items: center;
-  max-width: calc(100% - 1rem);
+  max-width: calc(100% - 1.5rem);
   margin: 0;
   padding: 0.5rem 0.75rem;
-  border-radius: var(--lsn-radio);
-  background: var(--lsn-ayuda-fondo);
-  color: var(--lsn-ayuda-texto);
-  box-shadow: 0 8px 20px -6px rgb(15 23 42 / 0.4);
-  font-size: 0.875rem;
+  border-radius: 0.5rem;
+  background: var(--lsn-oscuro);
+  color: #ffffff;
+  font-size: 0.8125rem;
   font-weight: 500;
+  line-height: 1.3;
   opacity: 0;
   pointer-events: none;
-  transform: translateY(0.375rem);
-  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0.18s;
+  transform: translateY(0.25rem);
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0s linear 0.16s;
   visibility: hidden;
 }
 
@@ -239,21 +221,22 @@
   position: absolute;
   top: 100%;
   right: 1.25rem;
-  border: 0.4375rem solid transparent;
-  border-top-color: var(--lsn-ayuda-fondo);
+  border: 0.375rem solid transparent;
+  border-top-color: var(--lsn-oscuro);
 }
 
 .lsn-contacto__ayuda--visible {
   opacity: 1;
   transform: translateY(0);
-  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s;
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0s;
   visibility: visible;
 }
 
 .lsn-contacto__icono {
   flex: none;
-  width: 1rem;
-  height: 1rem;
+  width: 0.9375rem;
+  height: 0.9375rem;
+  color: var(--lsn-acento);
 }
 
 /* Campo trampa para bots: fuera de la vista, pero no oculto con display:none. */
@@ -267,16 +250,16 @@
   white-space: nowrap;
 }
 
-/* Alertas */
+/* Aviso general de errores */
 
 .lsn-contacto__alerta {
-  margin: 0 0 1.25rem;
+  margin: 0 0 1.5rem;
   padding: 0.75rem 1rem;
-  border: 1px solid #fecaca;
-  border-left: 4px solid var(--lsn-error);
+  border: 1px solid #f3c4c4;
   border-radius: var(--lsn-radio);
   background: var(--lsn-error-fondo);
   color: var(--lsn-error);
+  font-size: 0.875rem;
   font-weight: 600;
 }
 
@@ -284,72 +267,91 @@
 
 .lsn-contacto__acciones {
   display: flex;
-  margin-top: 1.5rem;
+  margin-top: 1.75rem;
 }
 
 .lsn-contacto__boton {
   display: inline-flex;
-  gap: 0.5rem;
+  gap: 1rem;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   width: 100%;
-  min-height: 2.875rem;
+  min-height: 3.25rem;
   margin: 0;
-  padding: 0.75rem 1.75rem;
+  padding: 0.375rem 0.375rem 0.375rem 1.5rem;
   border: 0;
   border-radius: var(--lsn-radio);
-  background: var(--lsn-primario);
-  color: #fff;
+  background: var(--lsn-oscuro);
+  color: #ffffff;
   cursor: pointer;
   font: inherit;
   font-size: 1rem;
   font-weight: 600;
-  transition: background-color 0.15s ease, transform 0.15s ease;
+  line-height: 1.2;
+  transition: background-color 0.15s ease;
 }
 
-@container (min-width: 34rem) {
+@container (min-width: 28rem) {
   .lsn-contacto__boton {
     width: auto;
-    min-width: 10rem;
+    min-width: 12rem;
   }
 }
 
-.lsn-contacto__boton:hover:not(:disabled) {
-  background: var(--lsn-primario-hover);
+/* Flecha del botón, en el color de acento. */
+.lsn-contacto__boton-flecha {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.5rem;
+  background: var(--lsn-acento);
+  transition: transform 0.15s ease;
 }
 
-.lsn-contacto__boton:active:not(:disabled) {
-  transform: translateY(1px);
+.lsn-contacto__boton-flecha svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.lsn-contacto__boton:hover:not(:disabled) {
+  background: var(--lsn-oscuro-hover);
+}
+
+.lsn-contacto__boton:hover:not(:disabled) .lsn-contacto__boton-flecha {
+  transform: translateX(2px);
 }
 
 .lsn-contacto__boton:focus-visible {
-  outline: 3px solid rgb(4 120 87 / 0.35);
-  outline-offset: 2px;
+  outline: 2px solid var(--lsn-oscuro);
+  outline-offset: 3px;
 }
 
 .lsn-contacto__boton:disabled {
   cursor: progress;
-  opacity: 0.7;
+  opacity: 0.75;
 }
 
 .lsn-contacto__boton--secundario {
-  border: 1.5px solid var(--lsn-primario);
+  width: auto;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.625rem 1.25rem;
+  border: 1px solid var(--lsn-oscuro);
   background: transparent;
-  color: var(--lsn-primario);
+  color: var(--lsn-oscuro);
+  font-size: 0.9375rem;
 }
 
 .lsn-contacto__boton--secundario:hover:not(:disabled) {
-  background: var(--lsn-exito-fondo);
+  background: var(--lsn-fondo-suave);
 }
 
 /* Mensaje de éxito */
 
 .lsn-contacto__exito {
-  padding: 1.5rem;
-  border: 1px solid #a7f3d0;
-  border-radius: var(--lsn-radio);
-  background: var(--lsn-exito-fondo);
-  text-align: center;
+  padding: 0.5rem 0 0;
 }
 
 .lsn-contacto__exito:focus {
@@ -357,26 +359,33 @@
 }
 
 .lsn-contacto__exito-icono {
-  width: 2.75rem;
-  height: 2.75rem;
-  margin: 0 auto 0.5rem;
-  color: var(--lsn-exito);
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin: 0 0 1.25rem;
+  border-radius: 50%;
+  background: var(--lsn-acento);
+  color: #ffffff;
+}
+
+.lsn-contacto__exito-icono svg {
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
 .lsn-contacto__exito-titulo {
-  margin: 0 0 0.25rem;
-  color: var(--lsn-exito);
-  font-size: 1.25rem;
-  font-weight: 700;
+  margin: 0 0 0.375rem;
+  color: var(--lsn-texto);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.25;
 }
 
 .lsn-contacto__exito-texto {
-  margin: 0 0 1.25rem;
+  margin: 0 0 1.5rem;
   color: var(--lsn-texto-suave);
-}
-
-.lsn-contacto__exito .lsn-contacto__boton {
-  width: auto;
+  font-size: 0.9375rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
