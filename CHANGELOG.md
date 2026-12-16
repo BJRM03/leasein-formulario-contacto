@@ -36,5 +36,5 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 - README con instalación, API, reglas de validación, uso en Elementor, decisiones técnicas y flujo de Git. ([#6](https://github.com/BJRM03/leasein-formulario-contacto/pull/6))
 
-[0.1.1]: https://github.com/BJRM03/leasein-formulario-contacto/compare/v0.1.0...v0.1.1
+[0.1.1]: https://github.com/BJRM03/leasein-formulario-contacto/releases/tag/v0.1.1
 [0.1.0]: https://github.com/BJRM03/leasein-formulario-contacto/releases/tag/v0.1.0
