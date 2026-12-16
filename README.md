@@ -33,7 +33,7 @@ Formulario de contacto hecho con **HTML, CSS y JavaScript puro** como un bloque 
 | Base de datos | MySQL 8.4 (también funciona con MariaDB 10.6+) |
 | Pruebas | PHPUnit 12 (con MySQL real), `node --test` (validación del frontend) |
 | Calidad | PHP_CodeSniffer (PSR-12), GitHub Actions |
-| Infraestructura | Docker (Apache + PHP 8.4), Docker Compose |
+| Infraestructura | Docker (Apache + PHP 8.4), Docker Compose, Render + TiDB Cloud (despliegue) |
 
 ## Cómo levantar el proyecto
 
@@ -237,10 +237,32 @@ El [CI](.github/workflows/ci.yml) corre en cada pull request:
 
 ## Despliegue
 
-Hay dos formas de publicarlo:
+La demo corre en **Render** con el mismo `Dockerfile`. La base de datos está en **TiDB Cloud Starter**, un servicio gratuito compatible con MySQL.
 
-- **Con Docker**, en cualquier servicio que construya el `Dockerfile`. El contenedor escucha en el puerto de la variable `PORT` (8080 por defecto) y crea la tabla al arrancar. La conexión se configura con las variables de [Configuración](#configuración).
-- **En un hosting PHP compartido.** Sube `public/` como raíz del sitio y `src/`, `database/` y `bin/` un nivel más arriba. Crea `config.php` en esa misma carpeta e importa `database/schema.sql` desde phpMyAdmin.
+1. **Crear la base de datos.**
+   - En TiDB Cloud, crea un clúster **Starter** en AWS N. Virginia, la misma región del servicio de Render.
+   - En el SQL Editor, ejecuta `CREATE DATABASE leasein_contacto;`.
+   - En **Connect**, genera una contraseña y anota el host, el usuario y la contraseña.
+2. **Crear el servicio en Render.** Ve a **New → Blueprint**, elige este repositorio y Render leerá [`render.yaml`](render.yaml).
+   - Completa `DB_HOST`, `DB_USERNAME` y `DB_PASSWORD`.
+   - El puerto `4000`, el nombre de la base y `DB_SSL=true` ya vienen en el Blueprint.
+3. **Desplegar.** Render construye la imagen. Al arrancar, el contenedor crea la tabla `contactos` y luego levanta Apache.
+
+Para usar el bloque desde un WordPress en otro dominio, agrega la variable `ALLOWED_ORIGINS` en Render con el dominio del sitio.
+
+**Por qué TiDB:** Aiven dejó de ofrecer MySQL gratis en noviembre de 2026, y TiDB Cloud Starter es gratuito y no expira.
+
+- TiDB usa el mismo protocolo que MySQL, así que el código no cambia; solo la configuración.
+- Exige conexión cifrada, y el backend verifica el certificado del servidor con los certificados del sistema.
+- En local y en el CI se usa MySQL 8.4 real. La tabla también se probó con MariaDB 10.6.
+
+**Sin Docker**, se puede subir a un hosting PHP compartido:
+
+1. Sube `public/` como raíz del sitio, y `src/`, `database/` y `bin/` un nivel más arriba.
+2. Crea `config.php` en esa misma carpeta.
+3. Importa `database/schema.sql` desde phpMyAdmin.
+
+> En el plan gratuito de Render, el servicio se apaga tras unos minutos sin visitas. La primera carga después de eso puede tardar alrededor de un minuto.
 
 ## Flujo de trabajo con Git
 
