@@ -21,6 +21,7 @@ Formulario de contacto hecho con **HTML, CSS y JavaScript puro** como un bloque 
 - **Ayuda flotante "No compartas datos sensibles"** mientras se escribe el mensaje. Se oculta al salir del campo o con Escape.
 - **Contador de caracteres** del mensaje (`0/1000`), que cambia de color cerca del límite.
 - **Diseño responsive:** una columna en pantallas angostas y dos columnas (nombre y email lado a lado) cuando hay espacio.
+- **Identidad visual de Leasein:** negro, blanco y naranja `#FF5500` como acento, como en [leasein.pe](https://leasein.pe). El bloque hereda la tipografía del sitio; la demo usa Montserrat, incluida en el repositorio con su licencia SIL OFL.
 - **Guardado en MySQL** en la tabla `contactos` (`id`, `nombre`, `email`, `mensaje`, `fecha_envio`). El backend vuelve a validar los datos antes de guardarlos.
 - **Accesible:** etiquetas `label`, `aria-invalid`, `aria-describedby` y mensajes con `role="alert"`. Respeta `prefers-reduced-motion`.
 
@@ -115,7 +116,7 @@ El fragmento se genera a partir de los archivos de `public/`, así que la demo y
 Para que el tema de WordPress no rompa el bloque:
 
 - Todas las clases empiezan con `lsn-contacto`, así que no chocan con las del tema.
-- Los colores, bordes y radios son variables CSS (`--lsn-primario`, `--lsn-error`, `--lsn-radio`, etc.) y se cambian en `.lsn-contacto` sin tocar el resto.
+- Los colores, bordes y radios son variables CSS (`--lsn-acento`, `--lsn-oscuro`, `--lsn-error`, `--lsn-radio`, etc.) y se cambian en `.lsn-contacto` sin tocar el resto.
 - El bloque se adapta al **ancho de la columna** donde se coloca (container queries), no al de la pantalla. En una columna angosta de escritorio también se ve en una sola columna.
 
 Lo probé pegado en una página con un tema que cambia letras, bordes y botones (mayúsculas, espaciado, bordes con `!important`). El bloque se ve bien y envía al backend desde otro dominio. Solo una regla con `!important` del tema puede cambiar algún detalle, como el borde de los campos.

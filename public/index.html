@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Contáctanos · Leasein (reto técnico, Parte 2)</title>
-    <meta name="description" content="Bloque de contacto en HTML, CSS y JavaScript puro, con backend PHP y MySQL.">
+    <meta name="description" content="Formulario de contacto de Leasein hecho como bloque para Elementor (reto técnico, Parte 2).">
     <link rel="stylesheet" href="assets/demo.css">
     <link rel="stylesheet" href="assets/contacto.css">
     <script type="module" src="assets/contacto.js"></script>
@@ -12,29 +12,25 @@
   <body>
     <header class="demo-cabecera">
       <div class="demo-cabecera__contenido">
-        <p class="demo-cabecera__marca">Leasein · Reto técnico, Parte 2</p>
-        <p class="demo-cabecera__titulo">Bloque personalizado para Elementor</p>
+        <span class="demo-marca">Leasein</span>
+        <span class="demo-cabecera__nota">Reto técnico · Parte 2</span>
       </div>
     </header>
 
     <main class="demo-seccion">
       <div class="demo-texto">
-        <h1 class="demo-texto__titulo">Alquila la tecnología que tu equipo necesita</h1>
-        <p>
-          Esta página simula una sección armada con Elementor. El formulario es un bloque
-          independiente: su HTML, CSS y JavaScript se pueden pegar en un widget HTML.
+        <p class="demo-texto__antetitulo">Contacto</p>
+        <h1 class="demo-texto__titulo">Cotiza el alquiler de equipos para tu empresa</h1>
+        <p class="demo-texto__parrafo">
+          Cuéntanos qué laptops, monitores o tablets necesitas y por cuánto tiempo.
+          Te responderemos al correo que nos dejes.
         </p>
-        <ul>
-          <li>Validación en el navegador y otra vez en el servidor.</li>
-          <li>Los mensajes se guardan en MySQL con su fecha de envío.</li>
-          <li>Se adapta al ancho de la columna donde se coloque.</li>
-        </ul>
       </div>
 
       <!-- bloque:inicio -->
       <section class="lsn-contacto" data-lsn-contacto data-endpoint="api/contacto.php" aria-labelledby="lsn-contacto-titulo">
         <h2 class="lsn-contacto__titulo" id="lsn-contacto-titulo">Contáctanos</h2>
-        <p class="lsn-contacto__descripcion">Cuéntanos qué equipos necesitas y te responderemos pronto.</p>
+        <p class="lsn-contacto__descripcion">Déjanos tus datos y un asesor te escribirá.</p>
 
         <form class="lsn-contacto__formulario" action="api/contacto.php" method="post" novalidate>
           <p class="lsn-contacto__alerta" data-alerta role="alert" hidden></p>
@@ -85,16 +81,26 @@
           </div>
 
           <div class="lsn-contacto__acciones">
-            <button class="lsn-contacto__boton" type="submit" data-enviar>Enviar</button>
+            <button class="lsn-contacto__boton" type="submit" data-enviar>
+              <span data-enviar-texto>Enviar</span>
+              <span class="lsn-contacto__boton-flecha" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"
+                     stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14"></path>
+                  <path d="m13 6 6 6-6 6"></path>
+                </svg>
+              </span>
+            </button>
           </div>
         </form>
 
         <div class="lsn-contacto__exito" data-exito role="status" tabindex="-1" hidden>
-          <svg class="lsn-contacto__exito-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"></circle>
-            <path d="m8 12 3 3 5-6"></path>
-          </svg>
+          <span class="lsn-contacto__exito-icono" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <path d="m5 12.5 4.5 4.5L19 7.5"></path>
+            </svg>
+          </span>
           <p class="lsn-contacto__exito-titulo">Gracias por contactarnos</p>
           <p class="lsn-contacto__exito-texto">Recibimos tu mensaje y te responderemos al email que indicaste.</p>
           <button class="lsn-contacto__boton lsn-contacto__boton--secundario" type="button" data-reiniciar>
@@ -107,7 +113,11 @@
 
     <footer class="demo-pie">
       <div class="demo-pie__contenido">
-        Código: <a href="https://github.com/BJRM03/leasein-formulario-contacto">github.com/BJRM03/leasein-formulario-contacto</a>
+        <p>
+          Demo del reto técnico de Leasein. El formulario es un bloque independiente para pegar en un
+          widget HTML de Elementor.
+        </p>
+        <a href="https://github.com/BJRM03/leasein-formulario-contacto">Ver el código en GitHub</a>
       </div>
     </footer>
   </body>
