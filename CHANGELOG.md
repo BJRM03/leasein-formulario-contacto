@@ -1,0 +1,29 @@
+# Changelog
+
+Todos los cambios importantes del proyecto se registran en este archivo.
+
+El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
+
+## [0.1.0] - 2026-12-15
+
+### Agregado
+
+- Tabla `contactos` (`id`, `nombre`, `email`, `mensaje`, `fecha_envio`) y `bin/migrar.php` para crearla. ([#1](https://github.com/BJRM03/leasein-formulario-contacto/pull/1))
+- `POST /api/contacto.php`: valida los datos y los guarda en MySQL con sentencias preparadas. ([#1](https://github.com/BJRM03/leasein-formulario-contacto/pull/1))
+  - Responde `201` con "Gracias por contactarnos", `422` con el error de cada campo, y `400`, `405`, `413` o `500` en los demás casos.
+  - Incluye un campo trampa contra bots y CORS para los dominios de `ALLOWED_ORIGINS`.
+  - `fecha_envio` queda en hora de Lima.
+- Formulario de contacto en HTML, CSS y JavaScript puro. ([#2](https://github.com/BJRM03/leasein-formulario-contacto/pull/2))
+  - Valida en el navegador y marca los errores en rojo.
+  - Muestra la ayuda flotante "No compartas datos sensibles" y un contador de caracteres.
+  - Se adapta al ancho de su columna.
+- Cabeceras de seguridad en Apache (`Content-Security-Policy`, `X-Content-Type-Options`, `Referrer-Policy`). ([#2](https://github.com/BJRM03/leasein-formulario-contacto/pull/2))
+- `elementor/bloque-contacto.html` y `npm run bloque`: el bloque en un solo fragmento para un widget HTML de Elementor. ([#3](https://github.com/BJRM03/leasein-formulario-contacto/pull/3))
+- Docker con Apache y PHP 8.4, y Docker Compose con MySQL 8.4. La tabla se crea al arrancar. ([#4](https://github.com/BJRM03/leasein-formulario-contacto/pull/4))
+- CI con GitHub Actions: PHPUnit con MySQL real, PSR-12, sintaxis en PHP 8.2, tests de JavaScript y revisión del bloque generado. ([#5](https://github.com/BJRM03/leasein-formulario-contacto/pull/5))
+
+### Documentación
+
+- README con instalación, API, reglas de validación, uso en Elementor, decisiones técnicas y flujo de Git. ([#6](https://github.com/BJRM03/leasein-formulario-contacto/pull/6))
+
+[0.1.0]: https://github.com/BJRM03/leasein-formulario-contacto/releases/tag/v0.1.0

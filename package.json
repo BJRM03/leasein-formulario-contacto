@@ -1,0 +1,15 @@
+{
+  "name": "leasein-formulario-contacto",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Bloque de contacto para Elementor (HTML, CSS y JS puro) con backend PHP y MySQL.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"tests/js/**/*.test.js\"",
+    "bloque": "node scripts/generar-bloque.mjs"
+  }
+}

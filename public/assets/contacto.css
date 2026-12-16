@@ -1,0 +1,388 @@
+/*
+ * Bloque de contacto (prefijo lsn-contacto).
+ *
+ * Todas las reglas cuelgan de .lsn-contacto para no chocar con los estilos del
+ * tema de WordPress/Elementor donde se inserte. Los colores y la tipografía se
+ * cambian con las variables --lsn-*.
+ *
+ * Es responsive con container queries: se adapta al ancho de la columna donde
+ * se coloca el bloque, no al ancho de la pantalla.
+ */
+
+.lsn-contacto {
+  --lsn-primario: #047857;
+  --lsn-primario-hover: #065f46;
+  --lsn-texto: #0f172a;
+  --lsn-texto-suave: #475569;
+  --lsn-borde: #cbd5e1;
+  --lsn-fondo: #ffffff;
+  --lsn-fondo-campo: #ffffff;
+  --lsn-error: #b91c1c;
+  --lsn-error-fondo: #fef2f2;
+  --lsn-exito: #047857;
+  --lsn-exito-fondo: #ecfdf5;
+  --lsn-ayuda-fondo: #1e293b;
+  --lsn-ayuda-texto: #f8fafc;
+  --lsn-radio: 0.625rem;
+  --lsn-fuente: inherit;
+
+  container-type: inline-size;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 44rem;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 4cqi, 2.25rem);
+  border: 1px solid #e2e8f0;
+  border-radius: calc(var(--lsn-radio) * 1.6);
+  background: var(--lsn-fondo);
+  box-shadow: 0 10px 30px -12px rgb(15 23 42 / 0.18);
+  color: var(--lsn-texto);
+  font-family: var(--lsn-fuente);
+  line-height: 1.5;
+  text-align: start;
+}
+
+.lsn-contacto *,
+.lsn-contacto *::before,
+.lsn-contacto *::after {
+  box-sizing: border-box;
+}
+
+.lsn-contacto [hidden] {
+  display: none !important;
+}
+
+/* Neutraliza estilos de texto que los temas suelen aplicar a h2, label o button. */
+.lsn-contacto__titulo,
+.lsn-contacto__etiqueta,
+.lsn-contacto__boton,
+.lsn-contacto__exito-titulo {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+/* Encabezado */
+
+.lsn-contacto__titulo {
+  margin: 0 0 0.25rem;
+  color: var(--lsn-texto);
+  font-size: clamp(1.375rem, 4cqi, 1.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.lsn-contacto__descripcion {
+  margin: 0 0 1.5rem;
+  color: var(--lsn-texto-suave);
+}
+
+/* Campos */
+
+.lsn-contacto__formulario {
+  margin: 0;
+}
+
+.lsn-contacto__campos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.125rem 1rem;
+}
+
+@container (min-width: 34rem) {
+  .lsn-contacto__campos {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .lsn-contacto__campo--mensaje {
+    grid-column: 1 / -1;
+  }
+}
+
+.lsn-contacto__campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  min-width: 0;
+}
+
+.lsn-contacto__etiqueta {
+  color: var(--lsn-texto);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.lsn-contacto__control {
+  width: 100%;
+  margin: 0;
+  padding: 0.6875rem 0.875rem;
+  border: 1.5px solid var(--lsn-borde);
+  border-radius: var(--lsn-radio);
+  background: var(--lsn-fondo-campo);
+  color: var(--lsn-texto);
+  font: inherit;
+  font-size: 1rem; /* 16 px: evita el zoom automático de iOS al enfocar. */
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.lsn-contacto__control::placeholder {
+  color: #94a3b8;
+}
+
+.lsn-contacto textarea.lsn-contacto__control {
+  min-height: 8.5rem;
+  resize: vertical;
+}
+
+.lsn-contacto__control:hover {
+  border-color: #94a3b8;
+}
+
+.lsn-contacto__control:focus-visible {
+  border-color: var(--lsn-primario);
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(4 120 87 / 0.22);
+}
+
+/* Estado de error: borde, fondo y texto en rojo. */
+
+.lsn-contacto__campo--error .lsn-contacto__etiqueta {
+  color: var(--lsn-error);
+}
+
+.lsn-contacto__campo--error .lsn-contacto__control {
+  border-color: var(--lsn-error);
+  background: var(--lsn-error-fondo);
+}
+
+.lsn-contacto__campo--error .lsn-contacto__control:focus-visible {
+  box-shadow: 0 0 0 3px rgb(185 28 28 / 0.2);
+}
+
+.lsn-contacto__error {
+  display: flex;
+  gap: 0.375rem;
+  align-items: flex-start;
+  margin: 0;
+  color: var(--lsn-error);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.lsn-contacto__error::before {
+  content: "!";
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-top: 0.1rem;
+  border-radius: 50%;
+  background: var(--lsn-error);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.lsn-contacto__pie-campo {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.lsn-contacto__contador {
+  margin-inline-start: auto;
+  color: var(--lsn-texto-suave);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.lsn-contacto__contador--limite {
+  color: var(--lsn-error);
+  font-weight: 600;
+}
+
+/* Ayuda flotante del mensaje */
+
+.lsn-contacto__envoltura {
+  position: relative;
+}
+
+.lsn-contacto__ayuda {
+  position: absolute;
+  z-index: 2;
+  right: 0.5rem;
+  bottom: calc(100% + 0.625rem);
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  max-width: calc(100% - 1rem);
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--lsn-radio);
+  background: var(--lsn-ayuda-fondo);
+  color: var(--lsn-ayuda-texto);
+  box-shadow: 0 8px 20px -6px rgb(15 23 42 / 0.4);
+  font-size: 0.875rem;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(0.375rem);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0.18s;
+  visibility: hidden;
+}
+
+.lsn-contacto__ayuda::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  right: 1.25rem;
+  border: 0.4375rem solid transparent;
+  border-top-color: var(--lsn-ayuda-fondo);
+}
+
+.lsn-contacto__ayuda--visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s;
+  visibility: visible;
+}
+
+.lsn-contacto__icono {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Campo trampa para bots: fuera de la vista, pero no oculto con display:none. */
+
+.lsn-contacto__trampa {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Alertas */
+
+.lsn-contacto__alerta {
+  margin: 0 0 1.25rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #fecaca;
+  border-left: 4px solid var(--lsn-error);
+  border-radius: var(--lsn-radio);
+  background: var(--lsn-error-fondo);
+  color: var(--lsn-error);
+  font-weight: 600;
+}
+
+/* Botones */
+
+.lsn-contacto__acciones {
+  display: flex;
+  margin-top: 1.5rem;
+}
+
+.lsn-contacto__boton {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 2.875rem;
+  margin: 0;
+  padding: 0.75rem 1.75rem;
+  border: 0;
+  border-radius: var(--lsn-radio);
+  background: var(--lsn-primario);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+@container (min-width: 34rem) {
+  .lsn-contacto__boton {
+    width: auto;
+    min-width: 10rem;
+  }
+}
+
+.lsn-contacto__boton:hover:not(:disabled) {
+  background: var(--lsn-primario-hover);
+}
+
+.lsn-contacto__boton:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.lsn-contacto__boton:focus-visible {
+  outline: 3px solid rgb(4 120 87 / 0.35);
+  outline-offset: 2px;
+}
+
+.lsn-contacto__boton:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.lsn-contacto__boton--secundario {
+  border: 1.5px solid var(--lsn-primario);
+  background: transparent;
+  color: var(--lsn-primario);
+}
+
+.lsn-contacto__boton--secundario:hover:not(:disabled) {
+  background: var(--lsn-exito-fondo);
+}
+
+/* Mensaje de éxito */
+
+.lsn-contacto__exito {
+  padding: 1.5rem;
+  border: 1px solid #a7f3d0;
+  border-radius: var(--lsn-radio);
+  background: var(--lsn-exito-fondo);
+  text-align: center;
+}
+
+.lsn-contacto__exito:focus {
+  outline: none;
+}
+
+.lsn-contacto__exito-icono {
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0 auto 0.5rem;
+  color: var(--lsn-exito);
+}
+
+.lsn-contacto__exito-titulo {
+  margin: 0 0 0.25rem;
+  color: var(--lsn-exito);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.lsn-contacto__exito-texto {
+  margin: 0 0 1.25rem;
+  color: var(--lsn-texto-suave);
+}
+
+.lsn-contacto__exito .lsn-contacto__boton {
+  width: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lsn-contacto *,
+  .lsn-contacto *::before,
+  .lsn-contacto *::after {
+    transition: none !important;
+  }
+}

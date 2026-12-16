@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contáctanos · Leasein (reto técnico, Parte 2)</title>
+    <meta name="description" content="Bloque de contacto en HTML, CSS y JavaScript puro, con backend PHP y MySQL.">
+    <link rel="stylesheet" href="assets/demo.css">
+    <link rel="stylesheet" href="assets/contacto.css">
+    <script type="module" src="assets/contacto.js"></script>
+  </head>
+  <body>
+    <header class="demo-cabecera">
+      <div class="demo-cabecera__contenido">
+        <p class="demo-cabecera__marca">Leasein · Reto técnico, Parte 2</p>
+        <p class="demo-cabecera__titulo">Bloque personalizado para Elementor</p>
+      </div>
+    </header>
+
+    <main class="demo-seccion">
+      <div class="demo-texto">
+        <h1 class="demo-texto__titulo">Alquila la tecnología que tu equipo necesita</h1>
+        <p>
+          Esta página simula una sección armada con Elementor. El formulario es un bloque
+          independiente: su HTML, CSS y JavaScript se pueden pegar en un widget HTML.
+        </p>
+        <ul>
+          <li>Validación en el navegador y otra vez en el servidor.</li>
+          <li>Los mensajes se guardan en MySQL con su fecha de envío.</li>
+          <li>Se adapta al ancho de la columna donde se coloque.</li>
+        </ul>
+      </div>
+
+      <!-- bloque:inicio -->
+      <section class="lsn-contacto" data-lsn-contacto data-endpoint="api/contacto.php" aria-labelledby="lsn-contacto-titulo">
+        <h2 class="lsn-contacto__titulo" id="lsn-contacto-titulo">Contáctanos</h2>
+        <p class="lsn-contacto__descripcion">Cuéntanos qué equipos necesitas y te responderemos pronto.</p>
+
+        <form class="lsn-contacto__formulario" action="api/contacto.php" method="post" novalidate>
+          <p class="lsn-contacto__alerta" data-alerta role="alert" hidden></p>
+
+          <div class="lsn-contacto__campos">
+            <div class="lsn-contacto__campo" data-campo>
+              <label class="lsn-contacto__etiqueta" for="lsn-contacto-nombre">Nombre</label>
+              <input class="lsn-contacto__control" id="lsn-contacto-nombre" name="nombre" type="text"
+                     autocomplete="name" maxlength="100" required
+                     aria-describedby="lsn-contacto-nombre-error">
+              <p class="lsn-contacto__error" id="lsn-contacto-nombre-error" data-error hidden></p>
+            </div>
+
+            <div class="lsn-contacto__campo" data-campo>
+              <label class="lsn-contacto__etiqueta" for="lsn-contacto-email">Email</label>
+              <input class="lsn-contacto__control" id="lsn-contacto-email" name="email" type="email"
+                     autocomplete="email" inputmode="email" maxlength="254" spellcheck="false" required
+                     aria-describedby="lsn-contacto-email-error">
+              <p class="lsn-contacto__error" id="lsn-contacto-email-error" data-error hidden></p>
+            </div>
+
+            <div class="lsn-contacto__campo lsn-contacto__campo--mensaje" data-campo>
+              <label class="lsn-contacto__etiqueta" for="lsn-contacto-mensaje">Mensaje</label>
+              <div class="lsn-contacto__envoltura">
+                <textarea class="lsn-contacto__control" id="lsn-contacto-mensaje" name="mensaje" rows="5"
+                          maxlength="1000" required
+                          aria-describedby="lsn-contacto-ayuda lsn-contacto-mensaje-error lsn-contacto-contador"></textarea>
+                <p class="lsn-contacto__ayuda" id="lsn-contacto-ayuda" data-ayuda>
+                  <svg class="lsn-contacto__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                       stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+                    <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+                  </svg>
+                  No compartas datos sensibles
+                </p>
+              </div>
+              <div class="lsn-contacto__pie-campo">
+                <p class="lsn-contacto__error" id="lsn-contacto-mensaje-error" data-error hidden></p>
+                <span class="lsn-contacto__contador" id="lsn-contacto-contador" data-contador>0/1000</span>
+              </div>
+            </div>
+
+            <!-- Campo trampa: las personas no lo ven; si un bot lo llena, el envío se ignora. -->
+            <div class="lsn-contacto__trampa" aria-hidden="true">
+              <label for="lsn-contacto-sitio-web">Sitio web</label>
+              <input id="lsn-contacto-sitio-web" name="sitio_web" type="text" tabindex="-1" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="lsn-contacto__acciones">
+            <button class="lsn-contacto__boton" type="submit" data-enviar>Enviar</button>
+          </div>
+        </form>
+
+        <div class="lsn-contacto__exito" data-exito role="status" tabindex="-1" hidden>
+          <svg class="lsn-contacto__exito-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="m8 12 3 3 5-6"></path>
+          </svg>
+          <p class="lsn-contacto__exito-titulo">Gracias por contactarnos</p>
+          <p class="lsn-contacto__exito-texto">Recibimos tu mensaje y te responderemos al email que indicaste.</p>
+          <button class="lsn-contacto__boton lsn-contacto__boton--secundario" type="button" data-reiniciar>
+            Enviar otro mensaje
+          </button>
+        </div>
+      </section>
+      <!-- bloque:fin -->
+    </main>
+
+    <footer class="demo-pie">
+      <div class="demo-pie__contenido">
+        Código: <a href="https://github.com/BJRM03/leasein-formulario-contacto">github.com/BJRM03/leasein-formulario-contacto</a>
+      </div>
+    </footer>
+  </body>
+</html>
